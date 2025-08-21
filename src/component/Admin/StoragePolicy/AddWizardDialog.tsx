@@ -31,6 +31,8 @@ const AddWizardDialog = ({ open, onClose, type }: AddWizardDialogProps) => {
 
   const onSubmit = useCallback(
     (data: StoragePolicy) => {
+      // Ensure policy type matches selected tile (e.g., onedrivemux)
+      data.type = type;
       setLoading(true);
       dispatch(upsertStoragePolicy({ policy: data }))
         .then((res) => {
@@ -42,7 +44,7 @@ const AddWizardDialog = ({ open, onClose, type }: AddWizardDialogProps) => {
           setLoading(false);
         });
     },
-    [dispatch],
+    [dispatch, type],
   );
 
   return (

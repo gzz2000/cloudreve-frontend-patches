@@ -310,6 +310,24 @@ export const PolicyPropsMap: Record<PolicyType, PolicyProps> = {
     ),
     bucketType: "policy.tokenStatus",
   },
+  [PolicyType.onedrivemux]: {
+    name: "policy.onedrivemux",
+    img: "/static/img/onedrive.png",
+    wizardSize: "sm",
+    wizard: OneDriveWizard,
+    chunkSizeMin: 5 * 1024 * 1024, //5MB
+    chunkSizeMax: 5 * 1024 * 1024 * 1024, //5GB
+    chunkSizeDes: "policy.chunkSizeDesOd",
+    bucketName: "policy.storageServiceName",
+    bucketNameDes: (
+      <Trans
+        i18nKey="policy.createUpyunBucketDes"
+        ns="dashboard"
+        components={[<Link href="https://console.upyun.com/console/service" target="_blank" />]}
+      />
+    ),
+    bucketType: "policy.tokenStatus",
+  },
 };
 
 const StoragePolicySetting = () => {

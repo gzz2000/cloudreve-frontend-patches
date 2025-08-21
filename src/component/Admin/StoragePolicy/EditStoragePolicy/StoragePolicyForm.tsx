@@ -10,6 +10,8 @@ import {
   ThumbnailsSection,
 } from "./FormSections";
 import { StoragePolicySettingContext } from "./StoragePolicySettingWrapper";
+import OdMuxSubaccounts from "./FormSections/OdMuxSubaccounts";
+import { PolicyType } from "../../../../api/explorer";
 
 const StoragePolicyForm = () => {
   const { t } = useTranslation("dashboard");
@@ -28,6 +30,7 @@ const StoragePolicyForm = () => {
       )}
       <Stack spacing={5}>
         <BasicInfoSection />
+        {values.type === PolicyType.onedrivemux && <OdMuxSubaccounts />}
         <StorageAndUploadSection />
         <DownloadSection />
         <ThumbnailsSection />

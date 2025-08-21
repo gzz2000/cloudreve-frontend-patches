@@ -97,6 +97,7 @@ export enum PolicyType {
   oss = "oss",
   qiniu = "qiniu",
   onedrive = "onedrive",
+  onedrivemux = "onedrivemux",
   cos = "cos",
   upyun = "upyun",
   s3 = "s3",

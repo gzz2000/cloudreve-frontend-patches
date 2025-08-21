@@ -1556,6 +1556,29 @@ export function getPolicyOauthUrl(args: GetOauthRedirectService): ThunkResponse<
   };
 }
 
+export interface OdMuxToggleSubaccountService {
+  id: number;
+  sub_id: number;
+  disabled: boolean;
+}
+
+export interface OdMuxSyncSubaccountService {
+  id: number;
+  sub_id: number;
+}
+
+export function odMuxToggleSubaccount(args: OdMuxToggleSubaccountService): ThunkResponse<void> {
+  return async (dispatch, _getState) => {
+    return await dispatch(send(`/admin/policy/onedrivemux/toggle`, { method: "POST", data: args }, { ...defaultOpts }));
+  };
+}
+
+export function odMuxSyncSubaccount(args: OdMuxSyncSubaccountService): ThunkResponse<void> {
+  return async (dispatch, _getState) => {
+    return await dispatch(send(`/admin/policy/onedrivemux/sync`, { method: "POST", data: args }, { ...defaultOpts }));
+  };
+}
+
 export function finishOauthCallback(args: FinishOauthCallbackService): ThunkResponse<void> {
   return async (dispatch, _getState) => {
     return await dispatch(

@@ -494,7 +494,7 @@ const BasicInfoSection = () => {
             </NoMarginHelperText>
           </SettingForm>
         )}
-        {values.type == PolicyType.onedrive && (
+        {(values.type == PolicyType.onedrive || values.type == PolicyType.onedrivemux) && (
           <>
             <SettingForm title={t("policy.aadAccountCloud")} lgWidth={5}>
               <GraphEndpointSelection fullWidth value={values.server ?? ""} required onChange={onGraphEndpointChange} />

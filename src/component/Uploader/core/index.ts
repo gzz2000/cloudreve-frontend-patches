@@ -121,6 +121,8 @@ export default class UploadManager {
         return new Remote(task, this);
       case PolicyType.onedrive:
         return new OneDrive(task, this);
+      case PolicyType.onedrivemux:
+        return new OneDrive(task, this);
       case PolicyType.oss:
         return new OSS(task, this);
       case PolicyType.qiniu:

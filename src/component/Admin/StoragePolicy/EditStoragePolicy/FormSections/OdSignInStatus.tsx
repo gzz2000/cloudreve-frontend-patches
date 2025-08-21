@@ -11,6 +11,7 @@ import CheckCircleFilled from "../../../../Icons/CheckCircleFilled";
 import DismissCircleFilled from "../../../../Icons/DismissCircleFilled";
 import OneDriveAuthDialog from "../../Wizards/OneDrive/OneDriveAuthDialog";
 import { StoragePolicySettingContext } from "../StoragePolicySettingWrapper";
+import { PolicyType } from "../../../../../api/explorer";
 
 const OdSignInStatus = () => {
   const { t } = useTranslation("dashboard");
@@ -22,6 +23,12 @@ const OdSignInStatus = () => {
   const [authDialogOpen, setAuthDialogOpen] = useState<boolean>(false);
 
   useEffect(() => {
+    // For onedrivemux, we derive authorization status from subaccounts list
+    if (values.type === PolicyType.onedrivemux) {
+      setStatus(undefined);
+      setLoading(false);
+      return;
+    }
     if (!values.access_key) {
       setStatus({ valid: false, last_refresh_time: "" });
       return;
@@ -34,9 +41,11 @@ const OdSignInStatus = () => {
       .finally(() => {
         setLoading(false);
       });
-  }, [values.id, values.secret_key]);
+  }, [values.id, values.secret_key, values.type]);
 
-  const authorized = !loading && status && !!status.last_refresh_time;
+  const muxAccounts = (values.settings as any)?.od_mux_accounts ?? [];
+  const authorized =
+    values.type === PolicyType.onedrivemux ? muxAccounts.length > 0 : !loading && status && !!status.last_refresh_time;
 
   const handleOpenAuthDialog = () => {
     setAuthDialogOpen(true);
@@ -65,17 +74,21 @@ const OdSignInStatus = () => {
           {!authorized && (
             <Typography variant="body2" color="warning" sx={{ display: "flex", alignItems: "center", gap: 1 }}>
               <DismissCircleFilled />
-              {t("policy.notGranted")}
+              {values.type === PolicyType.onedrivemux ? t("policy.noSubaccountsYet") : t("policy.notGranted")}
             </Typography>
           )}
           {authorized && (
             <Typography variant="body2" color="success" sx={{ display: "flex", alignItems: "center", gap: 1 }}>
               <CheckCircleFilled />
-              <Trans
-                i18nKey="policy.granted"
-                ns="dashboard"
-                components={[<TimeBadge datetime={status.last_refresh_time} variant="inherit" />]}
-              />
+              {values.type === PolicyType.onedrivemux ? (
+                <>{t("policy.subaccountsAuthorized", { count: muxAccounts.length })}</>
+              ) : (
+                <Trans
+                  i18nKey="policy.granted"
+                  ns="dashboard"
+                  components={[<TimeBadge datetime={status!.last_refresh_time} variant="inherit" />]}
+                />
+              )}
             </Typography>
           )}
           <SecondaryButton sx={{ mt: 1 }} variant="contained" onClick={handleOpenAuthDialog} loading={authorizing}>
