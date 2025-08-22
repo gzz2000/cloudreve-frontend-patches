@@ -43,6 +43,21 @@ const ConnectionInfoDialog = ({ onClose, account, ...rest }: ConnectionInfoDialo
   const { t } = useTranslation();
   const dispatch = useAppDispatch();
 
+  const bucketSlug = (name: string) => {
+    const s = name.toLowerCase();
+    // keep a-z, 0-9 and '-'; replace others with '-'
+    const slug = s
+      .split("")
+      .map((ch) => (/[a-z0-9-]/.test(ch) ? ch : "-"))
+      .join("")
+      .replace(/^-+|[-]+$/g, "");
+    return slug || "bucket";
+  };
+
+  const name = account?.name ?? "";
+  const slug = bucketSlug(name);
+  const s3Enabled = !!name && name === slug;
+
   return (
     <DraggableDialog
       title={t("application:setting.connectionInfo")}
@@ -58,12 +73,34 @@ const ConnectionInfoDialog = ({ onClose, account, ...rest }: ConnectionInfoDialo
     >
       <DialogContent sx={{ pt: 1 }}>
         <Stack spacing={2} direction={"column"}>
+          {/* WebDAV instructions */}
           <InfoTextField label={t("application:setting.webdavServer")} value={window.location.origin + "/dav"} />
           <InfoTextField
             label={t("application:setting.userName")}
             value={SessionManager.currentLoginOrNull()?.user.email ?? ""}
           />
           <InfoTextField label={t("application:login.password")} value={account?.password ?? ""} />
+
+          {/* S3 instructions */}
+          <InfoTextField label={t("application:setting.s3Server")} value={window.location.origin + "/s3"} />
+          {s3Enabled ? (
+            <>
+              <InfoTextField
+                label={t("application:setting.s3AccessKeyId")}
+                value={SessionManager.currentLoginOrNull()?.user.email ?? ""}
+              />
+              <InfoTextField label={t("application:setting.s3SecretKey")} value={account?.password ?? ""} />
+              <InfoTextField label={t("application:setting.s3Region")} value={"us-east-1"} />
+              <InfoTextField label={t("application:setting.s3BucketName")} value={name} />
+            </>
+          ) : (
+            <>
+              <InfoTextField
+                label={t("application:setting.s3Unavailable")}
+                value={t("application:setting.s3NameNotS3Compatible", { slug })}
+              />
+            </>
+          )}
         </Stack>
       </DialogContent>
     </DraggableDialog>
