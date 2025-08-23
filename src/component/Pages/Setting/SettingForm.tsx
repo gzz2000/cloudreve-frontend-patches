@@ -1,6 +1,7 @@
 import { Chip, Grid2, Typography, styled } from "@mui/material";
 import { useCallback, useEffect, useState } from "react";
 import ProDialog from "../../Admin/Common/ProDialog";
+import { isProFrontend } from "../../../env";
 
 export const ProChip = styled(Chip)(({ theme }) => ({
   marginLeft: 8,
@@ -45,13 +46,19 @@ const SettingForm = ({
 
   const handleProClick = useCallback(
     (e: React.MouseEvent<HTMLDivElement>) => {
-      if (pro) {
+      // In Community builds (non‑Pro), hide Pro sections entirely.
+      if (pro && isProFrontend) {
         e.stopPropagation();
         setProOpen(true);
       }
     },
     [pro],
   );
+
+  // Hide entire Pro-only section if not Pro
+  if (pro && !isProFrontend) {
+    return null;
+  }
 
   const inner = (
     <>
@@ -72,13 +79,13 @@ const SettingForm = ({
             id={anchorId ? `anchor-${anchorId}` : undefined}
           >
             {title}
-            {pro && <ProChip label="Pro" color="primary" size="small" />}
+            {pro && isProFrontend && <ProChip label="Pro" color="primary" size="small" />}
           </Typography>
         )}
         <div onClick={handleProClick}>{children}</div>
       </Grid2>
       {secondary && secondary}
-      {pro && <ProDialog open={proOpen} onClose={() => setProOpen(false)} />}
+      {pro && isProFrontend && <ProDialog open={proOpen} onClose={() => setProOpen(false)} />}
     </>
   );
   if (noContainer) {

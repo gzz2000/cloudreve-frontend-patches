@@ -58,6 +58,7 @@ export default defineConfig({
   ],
   define: {
     __ASSETS_VERSION__: JSON.stringify(process.env.npm_package_version),
+    __ASSETS_NAME__: JSON.stringify(process.env.npm_package_name),
   },
   build: {
     outDir: "build", // keep same as v3 with minimal changes

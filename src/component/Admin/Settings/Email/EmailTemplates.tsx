@@ -6,6 +6,7 @@ import { useTranslation } from "react-i18next";
 import SettingForm, { ProChip } from "../../../Pages/Setting/SettingForm.tsx";
 import { MagicVar } from "../../Common/MagicVarDialog.tsx";
 import ProDialog from "../../Common/ProDialog.tsx";
+import { isProFrontend } from "../../../../env";
 import { SettingContext } from "../SettingWrapper.tsx";
 import { SettingSection, SettingSectionContent } from "../Settings.tsx";
 import { AccordionSummary, StyledAccordion } from "../UserSession/SSOSettings.tsx";
@@ -130,43 +131,45 @@ const EmailTemplates: React.FC = () => {
 
   return (
     <SettingSection>
-      <ProDialog open={proOpen} onClose={() => setProOpen(false)} />
+      {isProFrontend && <ProDialog open={proOpen} onClose={() => setProOpen(false)} />}
       <Typography variant="h6" gutterBottom>
         {t("settings.emailTemplates")}
       </Typography>
       <SettingSectionContent>
         <Box>
-          {templateSettings.map((template) => (
-            <StyledAccordion
-              disableGutters
-              onClick={template.pro ? handleProClick : undefined}
-              key={template.key}
-              expanded={template.pro ? false : undefined}
-              TransitionProps={{ unmountOnExit: true }}
-            >
-              <AccordionSummary expandIcon={<ExpandMoreRounded />}>
-                <Typography>
-                  {t("settings." + template.title)}
-                  {template.pro && <ProChip label="Pro" color="primary" size="small" />}
-                </Typography>
-              </AccordionSummary>
-              <AccordionDetails sx={{ display: "block" }}>
-                <Typography variant="body2" color="textSecondary" sx={{ mb: 2 }}>
-                  {t("settings." + template.description)}{" "}
-                </Typography>
-                <SettingForm noContainer lgWidth={12}>
-                  <Box sx={{ width: "100%" }}>
-                    <EmailTemplateEditor
-                      magicVars={template.magicVars || []}
-                      value={values[template.key] || "[]"}
-                      onChange={(value) => setSettings({ [template.key]: value })}
-                      templateType={template.key}
-                    />
-                  </Box>
-                </SettingForm>
-              </AccordionDetails>
-            </StyledAccordion>
-          ))}
+          {templateSettings
+            .filter((template) => !(template.pro && !isProFrontend))
+            .map((template) => (
+              <StyledAccordion
+                disableGutters
+                onClick={template.pro && isProFrontend ? handleProClick : undefined}
+                key={template.key}
+                expanded={template.pro && isProFrontend ? false : undefined}
+                TransitionProps={{ unmountOnExit: true }}
+              >
+                <AccordionSummary expandIcon={<ExpandMoreRounded />}>
+                  <Typography>
+                    {t("settings." + template.title)}
+                    {/* Hide Pro label in Community builds */}
+                  </Typography>
+                </AccordionSummary>
+                <AccordionDetails sx={{ display: "block" }}>
+                  <Typography variant="body2" color="textSecondary" sx={{ mb: 2 }}>
+                    {t("settings." + template.description)}{" "}
+                  </Typography>
+                  <SettingForm noContainer lgWidth={12}>
+                    <Box sx={{ width: "100%" }}>
+                      <EmailTemplateEditor
+                        magicVars={template.magicVars || []}
+                        value={values[template.key] || "[]"}
+                        onChange={(value) => setSettings({ [template.key]: value })}
+                        templateType={template.key}
+                      />
+                    </Box>
+                  </SettingForm>
+                </AccordionDetails>
+              </StyledAccordion>
+            ))}
         </Box>
       </SettingSectionContent>
     </SettingSection>

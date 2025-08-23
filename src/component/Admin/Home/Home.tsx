@@ -301,9 +301,6 @@ const Home = () => {
                 <Box sx={{ ml: 2 }}>
                   <Typography variant={"h5"} fontWeight={600}>
                     Cloudreve
-                    {summary && summary.version.pro && (
-                      <SquareChip sx={{ ml: 1, height: "initial" }} size={"small"} color={"primary"} label={"Pro"} />
-                    )}
                   </Typography>
                   <Typography variant={"subtitle2"} color={"text.secondary"}>
                     {summary ? summary.version.version : <Skeleton variant={"text"} width={70} />}
@@ -371,14 +368,7 @@ const Home = () => {
                     <OpenFilled />
                   </StyledListItemIcon>
                 </ListItemButton>
-                {summary && !summary.version.pro && (
-                  <ListItemButton onClick={() => setProDialogOpen(true)}>
-                    <ListItemIcon>
-                      <SparkleFilled color={"primary"} />
-                    </ListItemIcon>
-                    <ListItemText primary={t("summary.buyPro")} />
-                  </ListItemButton>
-                )}
+                {/* Hide Pro upsell in Community builds */}
               </List>
               <Divider />
             </StyledPaper>

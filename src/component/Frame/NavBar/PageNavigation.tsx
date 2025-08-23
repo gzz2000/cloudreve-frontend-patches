@@ -44,6 +44,7 @@ import Warning from "../../Icons/Warning.tsx";
 import WarningOutlined from "../../Icons/WarningOutlined.tsx";
 import WrenchSettings from "../../Icons/WrenchSettings.tsx";
 import { ProChip } from "../../Pages/Setting/SettingForm.tsx";
+import { isProFrontend } from "../../../env";
 import NavIconTransition from "./NavIconTransition.tsx";
 import SideNavItem from "./SideNavItem.tsx";
 
@@ -91,16 +92,24 @@ export const SideNavItemComponent = ({ item }: { item: NavigationItem }) => {
   const active = useMemo(() => {
     return location.pathname == item.path || location.pathname.startsWith(item.path + "/");
   }, [location.pathname, item.path]);
+  // Hide Pro-only items in community builds
+  if (item.pro && !isProFrontend) {
+    return <></>;
+  }
   return (
     <>
-      {item.pro && <ProDialog open={proOpen} onClose={() => setProOpen(false)} />}
+      {item.pro && isProFrontend && <ProDialog open={proOpen} onClose={() => setProOpen(false)} />}
       <SideNavItem
         key={item.label}
         onClick={() =>
-          item.pro ? setProOpen(true) : item.iconifyName ? window.open(item.path, "_blank") : navigate(item.path)
+          item.pro && isProFrontend
+            ? setProOpen(true)
+            : item.iconifyName
+              ? window.open(item.path, "_blank")
+              : navigate(item.path)
         }
         label={
-          item.pro ? (
+          item.pro && isProFrontend ? (
             <Box sx={{ display: "flex", alignItems: "center" }}>
               {t(item.label)}
               <ProChip
