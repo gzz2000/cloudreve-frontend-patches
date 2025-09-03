@@ -12,6 +12,7 @@ export const userTaskTypes: string[] = [
   TaskType.extract_archive,
   TaskType.remote_download,
   TaskType.import,
+  TaskType.cold_backup,
 ];
 
 export interface TaskContentProps {

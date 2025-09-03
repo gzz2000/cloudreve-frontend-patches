@@ -215,6 +215,11 @@ AdminNavigationItems = [
     path: "/admin/task",
   },
   {
+    label: "dashboard:nav.backup",
+    icon: [ServerFilled, Server],
+    path: "/admin/backup",
+  },
+  {
     label: "dashboard:vas.orders",
     icon: [PaymentFilled, Payment],
     path: "/admin/payment",

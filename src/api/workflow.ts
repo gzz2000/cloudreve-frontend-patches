@@ -36,6 +36,12 @@ export interface TaskSummary {
     dst_policy_id?: string;
     failed?: number;
     download?: DownloadTaskStatus;
+    // cold backup summary props
+    uploaded_files?: number;
+    uploaded_bytes?: number;
+    remaining_files?: number;
+    remaining_bytes?: number;
+    uploaded_list?: { id: number; size: number }[];
   };
 }
 
@@ -130,6 +136,7 @@ export enum TaskType {
   explicit_entity_recycle = "explicit_entity_recycle",
   upload_sentinel_check = "upload_sentinel_check",
   import = "import",
+  cold_backup = "cold_backup",
 }
 
 export enum TaskStatus {

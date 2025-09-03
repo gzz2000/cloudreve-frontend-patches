@@ -22,6 +22,7 @@ import { Task } from "../../../../api/dashboard";
 import { FileType } from "../../../../api/explorer";
 import { TaskStatus, TaskSummary, TaskType } from "../../../../api/workflow";
 import { formatDuration } from "../../../../util/datetime";
+import { sizeToString } from "../../../../util";
 import FacebookCircularProgress from "../../../Common/CircularProgress";
 import { NoWrapTypography, StyledTableContainerPaper } from "../../../Common/StyledComponents";
 import TimeBadge from "../../../Common/TimeBadge";
@@ -227,6 +228,33 @@ const TaskForm = ({ values }: { values: Task }) => {
           {processedSummary?.props?.download && (
             <SettingForm title={t("application:setting.fileList")} noContainer lgWidth={12}>
               <DownloadFileList taskId={""} summary={processedSummary} readonly={true} />
+            </SettingForm>
+          )}
+
+          {values.type == TaskType.cold_backup && processedSummary?.props?.uploaded_list && (
+            <SettingForm title={t("backup.title")} noContainer lgWidth={12}>
+              <TableContainer component={StyledTableContainerPaper}>
+                <Table sx={{ width: "100%" }} size="small">
+                  <TableHead>
+                    <TableRow>
+                      <TableCell>#</TableCell>
+                      <TableCell>Blob ID</TableCell>
+                      <TableCell align="right">Size</TableCell>
+                    </TableRow>
+                  </TableHead>
+                  <TableBody>
+                    {processedSummary?.props?.uploaded_list?.map((it, index) => (
+                      <TableRow hover key={index} sx={{ "&:last-child td, &:last-child th": { border: 0 } }}>
+                        <TableCell component="th" scope="row">
+                          {index + 1}
+                        </TableCell>
+                        <TableCell>{it.id}</TableCell>
+                        <TableCell align="right">{sizeToString(it.size ?? 0)}</TableCell>
+                      </TableRow>
+                    ))}
+                  </TableBody>
+                </Table>
+              </TableContainer>
             </SettingForm>
           )}
 

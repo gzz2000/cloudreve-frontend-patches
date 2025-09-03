@@ -195,6 +195,17 @@ const stepOptions: {
       },
     ],
   ],
+  [TaskType.cold_backup]: [
+    [
+      queueingStep,
+      {
+        title: "setting.coldBackup",
+        state: "",
+        description: "setting.coldBackupDes",
+        supportProgress: true,
+      },
+    ],
+  ],
 };
 
 const TaskProgress = ({ taskId, taskStatus, taskType, summary, node }: TaskProgressProps) => {

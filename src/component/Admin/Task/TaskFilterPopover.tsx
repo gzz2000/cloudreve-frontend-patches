@@ -130,6 +130,7 @@ const TaskFilterPopover = ({
               TaskType.explicit_entity_recycle,
               TaskType.upload_sentinel_check,
               TaskType.import,
+              TaskType.cold_backup,
             ].map((type) => (
               <SquareMenuItem key={type} value={type}>
                 <ListItemText

@@ -772,6 +772,8 @@
     "compressFiles": "创建压缩文件",
     "compressFilesDes": "将文件压缩到临时工作区。",
     "uploadArchiveFileDes": "将压缩文件转存到目的地。",
+    "coldBackup": "冷备份",
+    "coldBackupDes": "将新创建的文件 Blob 和数据库快照上传到备份存储。",
     "uploadWorker": "上传线程 #{{num}}",
     "queueToStart": "排队开始",
     "indexingFiles": "检索文件",

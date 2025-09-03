@@ -7,6 +7,7 @@ import Home from "./Home/Home";
 import EditNode from "./Node/EditNode";
 import NodeSetting from "./Node/NodeSetting";
 import Settings from "./Settings/Settings";
+import Backup from "./Backup/BackupPage";
 import ShareList from "./Share/ShareList";
 import EditStoragePolicy from "./StoragePolicy/EditStoragePolicy/EditStoragePolicy";
 import OauthCallback from "./StoragePolicy/OauthCallback";
@@ -26,6 +27,7 @@ export {
   NodeSetting,
   OauthCallback,
   Settings,
+  Backup,
   ShareList,
   StoragePolicySetting,
   TaskList,

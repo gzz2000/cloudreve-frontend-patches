@@ -3,6 +3,7 @@ import { useMemo } from "react";
 import { Trans, useTranslation } from "react-i18next";
 import { FileType } from "../../../api/explorer.ts";
 import { TaskSummary, TaskType } from "../../../api/workflow.ts";
+import { sizeToString } from "../../../util";
 import { useAppDispatch, useAppSelector } from "../../../redux/hooks.ts";
 import { newMyUri } from "../../../util/uri.ts";
 import FileBadge from "../../FileManager/FileBadge.tsx";
@@ -43,6 +44,26 @@ const TaskSummaryTitle = ({ type, summary, isInDashboard = false }: TaskSummaryT
   }, [summary?.props.download?.files]);
 
   switch (type) {
+    case TaskType.cold_backup:
+      return (
+        <Box sx={{ display: "flex", alignItems: "center", height: "100%" }}>
+          <Typography variant={"inherit"}>
+            Cold Backup — uploaded {summary?.props?.uploaded_files ?? 0}, remaining{" "}
+            {summary?.props?.remaining_files ?? 0}
+          </Typography>
+          {(summary?.props?.uploaded_bytes != undefined || summary?.props?.remaining_bytes != undefined) && (
+            <StyledChip
+              color={"primary"}
+              size="small"
+              label={`${
+                summary?.props?.uploaded_bytes != undefined ? sizeToString(summary?.props?.uploaded_bytes) : "-"
+              } / ${
+                summary?.props?.remaining_bytes != undefined ? sizeToString(summary?.props?.remaining_bytes) : "-"
+              }`}
+            />
+          )}
+        </Box>
+      );
     case TaskType.remote_download:
       return (
         <Box

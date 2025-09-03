@@ -77,6 +77,13 @@ export const router = createBrowserRouter([
                   return { Component: Settings };
                 },
               },
+              {
+                path: "backup",
+                async lazy() {
+                  let { Backup } = await import("../component/Admin/AdminBundle.tsx");
+                  return { Component: Backup };
+                },
+              },
 
               {
                 path: "policy",

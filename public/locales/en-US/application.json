@@ -769,6 +769,8 @@
     "compressFiles": "Create archive",
     "compressFilesDes": "Create archive to temporary workspace.",
     "uploadArchiveFileDes": "Transfer archive file to the target folder.",
+    "coldBackup": "Cold Backup",
+    "coldBackupDes": "Upload newly created file blobs and database snapshots to backup storage.",
     "uploadWorker": "Upload worker #{{num}}",
     "queueToStart": "Queue to start",
     "indexingFiles": "Index files",

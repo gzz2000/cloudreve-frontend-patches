@@ -11,6 +11,7 @@
   "copyToClipboard": "Copy",
   "close": "Close",
   "dismiss": "Dismiss",
+  "runNow": "Run Now",
   "intlDateTime": "{{val, datetime}}",
   "seconds": "s [seconds]",
   "minutes": "m [minutes] s [seconds]",
